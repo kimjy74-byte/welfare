@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>운정6동 복지 상담 위저드 & 행복이음 서식 찾기</title>
+    <style>
+        :root {
+            /* 베이스 */
+            --primary: #16233d;
+            --primary-soft: #2a3a5c;
+            --ink: #1b2436;
+            --muted: #667085;
+            --bg: #eef1f6;
+            --surface: #ffffff;
+            --border: #e1e5ee;
+            --border-soft: #edf0f6;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px rgba(22,35,61,0.06);
+            --shadow-md: 0 6px 20px rgba(22,35,61,0.08);
+            --shadow-lg: 0 20px 45px rgba(22,35,61,0.16);
+
+            /* 포인트 컬러 — 진네이비 + 파인그린 (복지/신뢰의 톤) */
+            --accent: #2f6f5e;
+            --accent-dark: #235144;
+            --accent-soft: #e6f1ec;
+            --accent-border: #bcdccf;
+
+            --selected: #fff3c4;
+
+            --wizard-bg: linear-gradient(180deg, #fbfcfe 0%, #f3f6fb 100%);
+            --header-bg: #f4f6fb;
+
+            --tip-bg: #eef7f1;
+            --tip-border: #2f6f5e;
+            --custom-form-bg: #fdeeee;
+            --custom-form-border: #b3413a;
+            --note-bg: #fdf8ec;
+            --note-border: #c9992e;
+            --bokjiro-blue: #1d5f8a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', 'Malgun Gothic', sans-serif; }
+        body {
+            background:
+                radial-gradient(1000px 500px at 10% -10%, rgba(47,111,94,0.06), transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, rgba(22,35,61,0.05), transparent 55%),
+                var(--bg);
+            padding: 28px 20px;
+            color: var(--ink);
+            font-size: 12px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .window { max-width: 1450px; min-height: 980px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+        .title-bar {
+            background: linear-gradient(120deg, var(--primary) 0%, var(--primary-soft) 100%);
+            color: #fff; padding: 16px 22px; font-weight: 700; font-size: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            letter-spacing: -0.01em;
+            border-bottom: 3px solid var(--accent);
+        }
+        .title-bar span:last-child { font-weight: 400; opacity: 0.72; font-size: 11.5px; }
+        .content { padding: 22px; display: flex; flex-direction: column; gap: 20px; }
+
+        /* [상단] 1단계 상담 위저드 영역 */
+        .wizard-section { background: var(--wizard-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; position: relative; box-shadow: var(--shadow-sm); }
+        .wizard-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+        .wizard-title { font-size: 14.5px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 7px; letter-spacing: -0.01em; }
+
+        .top-btn-group { display: flex; gap: 8px; align-items: center; }
+        .btn-reset { padding: 6px 15px; background: #fff; color: #b3413a; border: 1px solid #f1c9c5; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 11.5px; transition: all 0.15s ease; }
+        .btn-reset:hover { background: #fdeeee; border-color: #e3a29c; }
+
+        .btn-hbem-link { padding: 6px 13px; background: #fff; border: 1px solid var(--accent-border); color: var(--accent-dark); border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 11.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease; box-shadow: var(--shadow-sm); }
+        .btn-hbem-link:hover { background: var(--accent-soft); border-color: var(--accent); transform: translateY(-1px); }
+
+        .wiz-search-container { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+        .wiz-search-title { font-weight: 700; color: var(--primary); margin-bottom: 8px; font-size: 12.5px; }
+        .wiz-search-input-group { display: flex; gap: 8px; margin-bottom: 10px; }
+        .wiz-search-input { flex: 1; padding: 9px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12.5px; outline: none; background: #fafbfd; transition: border-color 0.15s ease, background 0.15s ease; }
+        .wiz-search-input:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px var(--accent-soft); }
+        .wiz-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag-btn { background: var(--header-bg); border: 1px solid var(--border); color: var(--primary-soft); border-radius: 999px; padding: 5px 12px; font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.15s ease; }
+        .tag-btn:hover { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-dark); font-weight: 700; transform: translateY(-1px); }
+
+        .wizard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .wizard-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px; box-shadow: var(--shadow-sm); }
+        .wizard-box h4 { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid var(--border-soft); text-transform: uppercase; letter-spacing: 0.02em; }
+
+        .btn-wiz { width: 100%; text-align: left; padding: 8px 11px; margin-bottom: 5px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; font-size: 11.5px; color: var(--ink); transition: all 0.15s ease; }
+        .btn-wiz:last-child { margin-bottom: 0; }
+        .btn-wiz:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+        .btn-wiz.active { background: var(--accent); border-color: var(--accent); font-weight: 700; color: #fff; box-shadow: var(--shadow-sm); }
+
+        .diagnosis-result { background: linear-gradient(120deg, #fff9ec 0%, #fef3d9 100%); border: 1px solid #edd08f; border-left: 4px solid var(--note-border); border-radius: var(--radius-md); padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; box-shadow: var(--shadow-sm); }
+        .result-btn-group { display: flex; gap: 8px; }
+        .btn-connect { padding: 8px 18px; background: var(--primary); color: #fff; border: none; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 12px; transition: all 0.15s ease; box-shadow: var(--shadow-sm); }
+        .btn-connect:hover { background: var(--primary-soft); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .btn-ai-search { padding: 8px 16px; background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease; box-shadow: var(--shadow-sm); }
+        .btn-ai-search:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+        /* [중단] 행복이음 - 서식조회 패널 */
+        .app-c-section { border-top: 1px solid var(--border); padding-top: 20px; }
+        .app-c-title { font-size: 14.5px; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; letter-spacing: -0.01em; }
+
+        .grid-container { display: grid; grid-template-columns: 240px 320px 1fr; gap: 14px; height: 380px; min-height: 380px; }
+        .panel { border: 1px solid var(--border); display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .panel-header { background: var(--header-bg); padding: 10px 12px; font-weight: 700; border-bottom: 1px solid var(--border); text-align: center; color: var(--primary); font-size: 12px; letter-spacing: 0.01em; }
+        .panel-body { flex: 1; overflow-y: auto; overflow-x: hidden; }
+
+        .item { padding: 8px 12px; border-bottom: 1px solid var(--border-soft); cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; transition: background 0.12s ease; }
+        .item:hover { background: #f7f9fc; }
+        .item.active { background: var(--accent-soft); font-weight: 700; color: var(--accent-dark); border-left: 3px solid var(--accent); padding-left: 9px; }
+
+        table.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+        table.tbl th, table.tbl td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; }
+        table.tbl th { background: var(--header-bg); text-align: center; font-weight: 700; color: var(--primary); font-size: 11.5px; }
+        table.tbl tbody tr:hover td { background: #fafbfd; }
+
+        .custom-form-notice { background: var(--custom-form-bg); color: var(--custom-form-border); font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid #f1c9c5; display: inline-block; font-size: 11px; }
+
+        .guide-section { border: 1px solid var(--accent-border); background: linear-gradient(180deg, #fbfdfc 0%, #f5f9f7 100%); padding: 18px; border-radius: var(--radius-lg); margin-top: 14px; box-shadow: var(--shadow-sm); }
+        .guide-title { font-weight: 700; color: var(--accent-dark); font-size: 13.5px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; letter-spacing: -0.01em; }
+        .tip-box { background: var(--tip-bg); border: 1px solid var(--accent-border); border-left: 4px solid var(--tip-border); padding: 13px 15px; border-radius: var(--radius-md); margin-top: 12px; color: #1c4235; font-size: 12.5px; line-height: 1.6; }
+
+        .officer-note-container { background: var(--note-bg); border: 1px solid #ecd8a3; border-radius: var(--radius-md); padding: 14px; margin-top: 12px; box-shadow: var(--shadow-sm); }
+        .officer-note-title { font-weight: 700; color: #7a5a17; font-size: 12.5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .note-share-btns { display: flex; gap: 6px; }
+        .btn-share { padding: 5px 11px; background: #7a5a17; color: white; border: none; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 11px; transition: background 0.15s ease; }
+        .btn-share:hover { background: #5f460f; }
+        .btn-import { padding: 5px 11px; background: var(--bokjiro-blue); color: white; border: none; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 11px; transition: background 0.15s ease; }
+        .btn-import:hover { background: #164a6c; }
+
+        .note-input-group { display: flex; gap: 7px; margin-bottom: 10px; }
+        .note-input { flex: 1; padding: 8px 12px; border: 1px solid #ecd8a3; border-radius: var(--radius-sm); font-size: 12px; outline: none; background: #fff; transition: border-color 0.15s ease; }
+        .note-input:focus { border-color: var(--note-border); }
+        .btn-add-note { padding: 8px 14px; background: var(--note-border); color: white; border: none; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; transition: background 0.15s ease; }
+        .btn-add-note:hover { background: #a97e24; }
+        .note-list { list-style: none; padding-left: 0; }
+        .note-item { background: #fff; border: 1px solid #f2e4bc; padding: 6px 10px; border-radius: var(--radius-sm); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; box-shadow: var(--shadow-sm); }
+        .btn-del-note { background: transparent; color: #b3413a; border: 1px solid #f1c9c5; border-radius: var(--radius-sm); padding: 2px 8px; cursor: pointer; font-size: 10.5px; font-weight: 700; transition: all 0.15s ease; }
+        .btn-del-note:hover { background: #fdeeee; }
+
+        .btn-print { padding: 7px 16px; background: var(--primary); color: white; border: none; border-radius: var(--radius-sm); cursor: pointer; font-size: 12px; font-weight: 700; transition: background 0.15s ease; }
+        .btn-print:hover { background: var(--primary-soft); }
+
+        /* [하단] 복지로 맞춤검색 연동 카드 */
+        .bokjiro-section { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 4px; }
+        .bokjiro-card { background: linear-gradient(135deg, #f4f9fc 0%, #eaf2f8 100%); border: 1px solid #c7dcea; border-radius: var(--radius-lg); padding: 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; box-shadow: var(--shadow-sm); }
+        .bokjiro-card-title { font-size: 15.5px; font-weight: 700; color: var(--bokjiro-blue); display: flex; align-items: center; gap: 6px; letter-spacing: -0.01em; }
+        .bokjiro-card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+        .bokjiro-btn-group { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .btn-bokjiro-sub { padding: 11px 26px; background: var(--accent); color: white; border: none; border-radius: 999px; font-weight: 700; font-size: 13.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 8px 18px rgba(47,111,94,0.22); transition: all 0.18s ease; }
+        .btn-bokjiro-sub:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(47,111,94,0.3); }
+
+        /* [추가] 비법정 서식 & 업무양식 보관 및 즉시 출력소 */
+        .custom-forms-section { border-top: 2px solid var(--accent); padding-top: 22px; margin-top: 8px; }
+        .cf-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+        .cf-title { font-size: 15px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .cf-title-badge { background: #fee2e2; color: #b91c1c; font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; border: 1px solid #fca5a5; }
+        .cf-actions { display: flex; gap: 7px; }
+        .btn-cf-add { padding: 7px 16px; background: var(--accent); color: #fff; border: none; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; box-shadow: var(--shadow-sm); transition: all 0.15s ease; }
+        .btn-cf-add:hover { background: var(--accent-dark); transform: translateY(-1px); }
+        .btn-cf-export { padding: 7px 13px; background: #fff; border: 1px solid var(--border); color: var(--ink); border-radius: 999px; font-weight: 600; font-size: 11.5px; cursor: pointer; transition: all 0.15s ease; }
+        .btn-cf-export:hover { background: #f4f6fb; border-color: var(--primary-soft); }
+
+        .cf-filter-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; }
+        .cf-search-input { width: 100%; padding: 9px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12.5px; outline: none; background: #fafbfd; transition: border-color 0.15s ease; }
+        .cf-search-input:focus { border-color: var(--accent); background: #fff; }
+        .cf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .cf-chip { background: var(--header-bg); border: 1px solid var(--border); color: var(--muted); border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+        .cf-chip:hover { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent-border); }
+        .cf-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .cf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+        .cf-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px; transition: all 0.15s ease; position: relative; }
+        .cf-card:hover { border-color: var(--accent-border); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .cf-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+        .cf-badge { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+        .cf-card-btns { display: flex; gap: 4px; }
+        .cf-btn-icon { background: transparent; border: none; cursor: pointer; color: var(--muted); padding: 2px 4px; font-size: 12px; border-radius: 4px; }
+        .cf-btn-icon:hover { color: var(--primary); background: #f1f5f9; }
+        .cf-btn-icon.del:hover { color: #dc2626; background: #fee2e2; }
+        .cf-card-title { font-size: 13.5px; font-weight: 700; color: var(--primary); line-height: 1.4; }
+        .cf-card-usage { background: #fdf8ec; border: 1px solid #fde68a; border-left: 3px solid #f59e0b; padding: 8px 10px; border-radius: var(--radius-sm); font-size: 11.5px; color: #78350f; line-height: 1.5; }
+        .cf-card-usage strong { display: block; margin-bottom: 2px; color: #92400e; font-size: 11px; }
+        .cf-card-docs { font-size: 11px; color: var(--muted); }
+        .cf-card-footer { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border-soft); }
+        .btn-cf-print { flex: 1; padding: 7px 10px; background: #059669; color: #fff; border: none; border-radius: var(--radius-sm); font-weight: 700; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s ease; }
+        .btn-cf-print:hover { background: #047857; }
+        .btn-cf-view { padding: 7px 12px; background: #f8fafc; border: 1px solid var(--border); color: var(--ink); border-radius: var(--radius-sm); font-size: 11.5px; cursor: pointer; transition: all 0.15s ease; }
+        .btn-cf-view:hover { background: #f1f5f9; }
+
+        /* 모달 스타일 */
+        .modal-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(3px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-box { background: #fff; border-radius: var(--radius-lg); width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); overflow: hidden; }
+        .modal-box.lg { max-width: 820px; }
+        .modal-hd { background: var(--header-bg); padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .modal-hd h3 { font-size: 14.5px; font-weight: 700; color: var(--primary); }
+        .modal-close { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--muted); }
+        .modal-bd { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 12px; }
+        .modal-ft { padding: 12px 20px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+        .modal-input { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; outline: none; }
+        .modal-input:focus { border-color: var(--accent); }
+        .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .modal-label { font-weight: 700; color: var(--primary); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+        .modal-textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; font-family: 'Consolas', monospace; line-height: 1.6; resize: vertical; outline: none; }
+        .modal-textarea:focus { border-color: var(--accent); }
+        .tmpl-btns { display: flex; gap: 4px; }
+        .btn-tmpl { background: #f1f5f9; border: 1px solid #cbd5e1; font-size: 11px; padding: 2px 7px; border-radius: 4px; cursor: pointer; }
+        .btn-tmpl:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); font-weight: 700; }
+        .a4-preview-paper { background: #fff; border: 1px solid #cbd5e1; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 25px; white-space: pre-wrap; line-height: 1.8; font-size: 12.5px; border-radius: 4px; max-height: 400px; overflow-y: auto; color: #111; }
+
+        /* [인쇄 전용 A4 스타일] */
+        #cfPrintTarget { display: none; }
+        @media print {
+            body * { visibility: hidden !important; }
+            #cfPrintTarget, #cfPrintTarget * { visibility: visible !important; display: block !important; }
+            #cfPrintTarget {
+                position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 15mm 15mm;
+                background: #ffffff !important; color: #000000 !important;
+                font-family: 'Batang', 'Malgun Gothic', serif !important; font-size: 11.5pt !important;
+                line-height: 1.9 !important; white-space: pre-wrap !important;
+            }
+            .pt-title { text-align: center; font-size: 21pt !important; font-weight: bold !important; margin-bottom: 25pt; border-bottom: 2pt solid #000; padding-bottom: 12pt; letter-spacing: 2px; }
+            .pt-body { font-size: 11.5pt !important; }
+            @page { size: A4 portrait; margin: 12mm; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="window">
+    <div class="title-bar">
+        <span>🏛️ 운정6동 복지 상담 위저드 & 행복이음 서식 찾기 (통합 시스템)</span>
+        <span style="font-size: 12px; font-weight: normal;">동 행정복지센터 초보 복지사 응대 솔루션</span>
+    </div>
+
+    <div class="content">
+        <!-- 1단계: 민원인 대화 진단 위저드 & 유형별 연관 검색 -->
+        <div class="wizard-section">
+            <div class="wizard-top-bar">
+                <div class="wizard-title">🗣️ [1단계] 민원인 대화 진단 및 유형별 검색</div>
+                <div class="top-btn-group">
+                    <a href="#customFormsSection" class="btn-hbem-link" style="background:#f0fdf4; border-color:#86efac; color:#166534;">📋 비법정 서식 출력소 ➔</a>
+                    <button class="btn-reset" onclick="resetAll()">🔄 상담 초기화</button>
+                </div>
+            </div>
+
+            <!-- 키워드 & 주요 민원 유형 태그 검색 박스 -->
+            <div class="wiz-search-container">
+                <div class="wiz-search-title">🔍 민원인 발언 검색 및 대표 민원 유형 빠른 선택</div>
+                <div class="wiz-search-input-group">
+                    <input type="text" id="wizSearchInput" class="wiz-search-input" placeholder="민원인이 말한 단어나 상황을 입력해보세요 (예: 장애인 할인, 장애인 신청, 수도세, 일수 연장, 계좌 변경, 긴급복지)..." onkeyup="searchSynonymIntent()">
+                </div>
+                <!-- 대표 민원 유형 태그 -->
+                <div class="wiz-tags">
+                    <button class="tag-btn" onclick="quickTagSearch('기초연금')">👴 노인 (기초연금/돌봄)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('장애인등록신청')">♿ 장애인 (등록/복지카드)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('장애인 할인')">♿ 장애인 (요금감면/할인)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('보육료')">👶 아동/영유아 (보육료/유아학비/부모급여)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('주거급여')">🏠 주거 (주거급여/청년월세)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('수도세')">💧 공공요금 (수도세/전기/가스)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('생계급여')">💰 저소득 (생계/의료급여)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('복지급여계좌변경신청')">💳 신청관리 (통장/계좌 변경)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('해산·장제급여')">👶/🕯️ 기타 (해산/장제급여)</button>
+                    <button class="tag-btn" onclick="quickTagSearch('긴급복지')">🚨 위기 (긴급복지/사례관리)</button>
+                </div>
+            </div>
+            
+            <!-- 3가지 유형 선택 박스 -->
+            <div class="wizard-grid">
+                <div class="wizard-box">
+                    <h4>1. 주된 호소 내용 (4대 욕구 유형)</h4>
+                    <button class="btn-wiz" onclick="setNeed('A', this)">💰 "월세/생활비가 밀려 당장 돈이 없어요" (생계·경제)</button>
+                    <button class="btn-wiz" onclick="setNeed('B', this)">🤝 "몸이 불편해 가사/돌봄 도움이 필요해요" (돌봄·일상)</button>
+                    <button class="btn-wiz" onclick="setNeed('C', this)">🏥 "병원비가 부담되거나 장애가 있어요" (건강·의료)</button>
+                    <button class="btn-wiz" onclick="setNeed('D', this)">🚨 "채무, 퇴거, 가족 갈등 등 문제가 복잡해요" (복합 위기)</button>
+                </div>
+
+                <div class="wizard-box">
+                    <h4>2. 대상자 조건 스크리닝 유형</h4>
+                    <button class="btn-wiz" onclick="setCond('senior', this)">👴 만 65세 이상 어르신</button>
+                    <button class="btn-wiz" onclick="setCond('youth', this)">🧑 만 19~39세 청년 가구</button>
+                    <button class="btn-wiz" onclick="setCond('disability', this)">♿ 장애 등록 및 중증 질환자</button>
+                    <button class="btn-wiz" onclick="setCond('general', this)">👨‍👩‍👧‍👦 일반 저소득 / 한부모 / 기타</button>
+                </div>
+
+                <div class="wizard-box">
+                    <h4>3. 주거 및 가구 상황 유형</h4>
+                    <button class="btn-wiz" onclick="setHous('rent', this)">🏠 월세 / 전세 거주</button>
+                    <button class="btn-wiz" onclick="setHous('own', this)">🏡 자가 소유 / 집수리 필요</button>
+                    <button class="btn-wiz" onclick="setHous('baby', this)">👶 영유아 / 아동 양육 가구</button>
+                </div>
+            </div>
+
+            <!-- 진단 결과 상자 -->
+            <div class="diagnosis-result" id="diagResult">
+                <div>
+                    <strong>🔍 진단 결과 추천 사업: </strong>
+                    <span id="targetServiceText" style="color:#b45309; font-weight:bold;">상단 키워드 검색 또는 위저드 버튼을 선택하세요.</span>
+                </div>
+                <div class="result-btn-group">
+                    <a id="aiSearchBtn" href="https://www.google.com" target="_blank" class="btn-ai-search">🔍 AI / 포털 검색 바로가기</a>
+                    <button class="btn-connect" onclick="connectToAppC()">⚡ 행복이음 서식조회로 이동 ➔</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2단계: 행복이음 - 서식조회 -->
+        <div class="app-c-section" id="appCSection">
+            <div class="app-c-title">
+                <span>💻 행복이음 - 서식조회</span>
+                <a href="https://ubu.ssis.go.kr/ssis-ubu/hbemIndex.do?certLoginYn=Y" target="_blank" class="btn-hbem-link" title="행복이음 포털 접속">
+                    🤖 행복이음 시스템 열기
+                </a>
+            </div>
+
+            <div class="grid-container">
+                <div class="panel">
+                    <div class="panel-header">보장구분</div>
+                    <div class="panel-body" id="categoryPanel"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">서비스구분</div>
+                    <div class="panel-body" id="servicePanel"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">출력서식 목록 <span id="docCount" style="font-weight:normal; font-size:11px;">(0건)</span></div>
+                    <div class="panel-body" style="padding:0;">
+                        <table class="tbl">
+                            <thead>
+                                <tr><th style="width:35px;">선택</th><th>출력서식명</th><th style="width:40px;">매수</th></tr>
+                            </thead>
+                            <tbody id="docTableBody">
+                                <tr><td colspan="3" style="text-align:center; padding:40px; color:#94a3b8;">상단 키워드 검색을 이용하거나 보장구분을 선택하세요.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 하단 업무 목적, 상황별 추가 서류, 스크립트 및 담당자 메모 공유 -->
+            <div class="guide-section" id="guideArea" style="display:none;">
+                <div class="guide-title">
+                    <span>📌 서식별 작성 목적, 추가 서류 및 실무 가이드</span>
+                    <button class="btn-print" onclick="window.print()">화면 인쇄</button>
+                </div>
+                
+                <table class="tbl" style="background:#fff; margin-bottom:10px;">
+                    <thead>
+                        <tr>
+                            <th style="width:25%;">출력 서식명</th>
+                            <th style="width:45%;">왜 작성해야 하나요? (법적·실무적 작성 사유)</th>
+                            <th style="width:30%;">📎 상황별 추가 제출 서류 (참고)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reasonTableBody"></tbody>
+                </table>
+
+                <div class="tip-box">
+                    💬 <strong>[민원인 안내 및 실무 꿀팁]</strong><br>
+                    <span id="speechScript"></span>
+                </div>
+
+                <!-- 담당자 메모 작성 및 파일 공유 -->
+                <div class="officer-note-container">
+                    <div class="officer-note-title">
+                        <span>📝 [담당자 메모] 이 서비스에 추가로 내야 할 서류나 실무 노하우 등록</span>
+                        <div class="note-share-btns">
+                            <button class="btn-share" onclick="exportOfficerNotes()">📤 노하우 메모 파일 저장(내보내기)</button>
+                            <button class="btn-import" onclick="document.getElementById('importFileInput').click()">📥 메모 파일 불러오기(합치기)</button>
+                            <input type="file" id="importFileInput" style="display:none;" accept=".json" onchange="importOfficerNotes(event)">
+                        </div>
+                    </div>
+                    <div class="note-input-group">
+                        <input type="text" id="officerNoteInput" class="note-input" placeholder="예: '임대차계약서 확정일자 확인 필수', '부양의무자 진단서 첨부' 등 추가 제출할 서류나 메모 입력 후 등록...">
+                        <button class="btn-add-note" onclick="addOfficerNote()">등록</button>
+                    </div>
+                    <ul class="note-list" id="officerNoteList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- [하단] 3단계: 복지로 맞춤검색 연동 카드 -->
+        <div class="bokjiro-section" id="bokjiroSection">
+            <div class="bokjiro-card">
+                <div class="bokjiro-card-title">🌐 복지로 (공식 복지서비스 상세 정보 연동)</div>
+                <div class="bokjiro-card-desc">
+                    입력하신 검색어 <strong><span id="bokjiroKeywordText" style="color:#0284c7;">'전체 복지서비스'</span></strong>에 맞춰<br>
+                    오류 없이 복지로 공식 누리집의 복지서비스 안내 페이지로 바로 연동됩니다.
+                </div>
+                <div class="bokjiro-btn-group">
+                    <a id="bokjiroGoogleBtn" href="https://www.google.com/search?q=site:bokjiro.go.kr" target="_blank" class="btn-bokjiro-sub">
+                        🔍 복지로에서 <span id="bokjiroBtnKeywordText">'복지서비스'</span> 맞춤검색 조회하기 ➔
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- [하단] 4단계: 비법정 서식 & 자체 업무양식 보관 및 원클릭 즉시 출력소 -->
+        <div class="custom-forms-section" id="customFormsSection">
+            <div class="cf-header">
+                <div class="cf-title">
+                    <span>📋 [4단계] 비법정·자체 서식 보관소 & 원클릭 A4 즉시 출력</span>
+                    <span class="cf-title-badge">자체/비법정 양식 대비</span>
+                </div>
+                <div class="cf-actions">
+                    <button class="btn-cf-add" onclick="openCfModal()">➕ 새 비법정 서식 등록</button>
+                    <button class="btn-cf-export" onclick="exportCustomForms()">📤 서식 파일 백업(저장)</button>
+                    <button class="btn-cf-export" onclick="document.getElementById('importCfFileInput').click()">📥 서식 파일 불러오기</button>
+                    <input type="file" id="importCfFileInput" style="display:none;" accept=".json" onchange="importCustomForms(event)">
+                </div>
+            </div>
+
+            <!-- 검색 및 카테고리 필터 -->
+            <div class="cf-filter-box">
+                <input type="text" id="cfSearchInput" class="cf-search-input" placeholder="사업명, 서식명, '언제 사용하는지' 키워드(예: 연락두절, 통장분실, 대리신청, 소명 등) 검색..." oninput="filterAndRenderCfGrid()">
+                <div class="cf-chips" id="cfChipsContainer">
+                    <!-- Dynamic Category Chips -->
+                </div>
+            </div>
+
+            <!-- 서식 카드 그리드 -->
+            <div class="cf-grid" id="cfGridContainer">
+                <!-- Cards dynamically rendered here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 비법정 서식 등록/수정 모달 -->
+<div class="modal-bg" id="cfEditModal">
+    <div class="modal-box">
+        <div class="modal-hd">
+            <h3 id="cfModalTitle">새 비법정 서식 등록</h3>
+            <button class="modal-close" onclick="closeCfModal()">&times;</button>
+        </div>
+        <div class="modal-bd">
+            <input type="hidden" id="cfIdInput">
+            <div class="modal-row">
+                <div>
+                    <div class="modal-label">사업명 / 업무 분야 <span style="color:#ef4444;">*</span></div>
+                    <input type="text" id="cfCategoryInput" class="modal-input" placeholder="예: 긴급복지 / 기초생활보장 / 자체사업">
+                </div>
+                <div>
+                    <div class="modal-label">서식명 (제목) <span style="color:#ef4444;">*</span></div>
+                    <input type="text" id="cfTitleInput" class="modal-input" placeholder="예: 금융정보 제공 불가 사유서 및 확인서">
+                </div>
+            </div>
+
+            <div>
+                <div class="modal-label">언제 사용하는지 (용도 및 상황) <span style="color:#ef4444;">*</span></div>
+                <input type="text" id="cfUsageInput" class="modal-input" placeholder="예: 가구원 중 연락두절 또는 서명 거부로 금융동의서 징구가 불가능할 때">
+                <small style="color:#64748b; font-size:11px; margin-top:3px; display:block;">대직자나 동료가 상황에 맞춰 즉시 찾을 수 있도록 구체적으로 적어주세요.</small>
+            </div>
+
+            <div>
+                <div class="modal-label">구비서류 / 입증자료 / 유의사항</div>
+                <input type="text" id="cfDocsInput" class="modal-input" placeholder="예: 가족관계증명서, 사실조회 기록, 통화/방문 상담일지">
+            </div>
+
+            <div>
+                <div class="modal-label">
+                    <span>서식 본문 (A4로 출력될 내용) <span style="color:#ef4444;">*</span></span>
+                    <div class="tmpl-btns">
+                        <button type="button" class="btn-tmpl" onclick="loadCfTemplate('reason')">💡 사유서 템플릿</button>
+                        <button type="button" class="btn-tmpl" onclick="loadCfTemplate('confirm')">💡 확인서 템플릿</button>
+                    </div>
+                </div>
+                <textarea id="cfContentInput" class="modal-textarea" rows="12" placeholder="A4로 출력될 서식 내용을 입력하세요. 제목, 인적사항란, 사유내용, 서명란 등"></textarea>
+            </div>
+        </div>
+        <div class="modal-ft">
+            <button class="btn-reset" style="padding:6px 14px;" onclick="closeCfModal()">취소</button>
+            <button class="btn-connect" style="padding:6px 16px;" onclick="saveCustomForm()">💾 저장하기</button>
+        </div>
+    </div>
+</div>
+
+<!-- 서식 미리보기 모달 -->
+<div class="modal-bg" id="cfPreviewModal">
+    <div class="modal-box lg">
+        <div class="modal-hd">
+            <h3 id="cfPreviewTitle">서식 미리보기</h3>
+            <button class="modal-close" onclick="closeCfPreviewModal()">&times;</button>
+        </div>
+        <div class="modal-bd">
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 14px; font-size:11.5px; line-height:1.6;">
+                <p><strong>[관련 사업]</strong> <span id="cfPrevCategory"></span></p>
+                <p><strong>[언제 사용?]</strong> <span id="cfPrevUsage"></span></p>
+                <p id="cfPrevDocsRow"><strong>[구비 서류]</strong> <span id="cfPrevDocs"></span></p>
+            </div>
+            <div class="a4-preview-paper" id="cfPrevContent"></div>
+        </div>
+        <div class="modal-ft">
+            <button class="btn-reset" style="padding:6px 14px; color:#475569; border-color:#cbd5e1;" onclick="copyCfText()">📋 텍스트 복사</button>
+            <button class="btn-cf-print" style="padding:7px 18px; font-size:12px;" onclick="printViewingCf()">🖨️ A4 용지로 바로 인쇄 (출력)</button>
+        </div>
+    </div>
+</div>
+
+<!-- 인쇄 전용 영역 -->
+<div id="cfPrintTarget"></div>
+
+<script>
+    const welfareDB = {
+        '기초생활보장 사업': {
+            '생계·의료·주거·교육급여 통합신청': {
+                docs: [
+                    { name: '사회보장급여 신청(변경)서', count: 1, checked: true, reason: '기초생활보장 자격을 신청하는 공통 기본 법정 서식', extra: '신분증 사본, 통장 사본' },
+                    { name: '금융정보 등 제공 동의서', count: 1, checked: true, reason: '가구원 전체 예금, 적금, 부채 조사를 위한 필수 동의서', extra: '가구원 전체 서명 필수' },
+                    { name: '소득재산신고서', count: 1, checked: true, reason: '공적 전산망 미조회 기타 소득, 임대차 보증금, 부채 자필 신고', extra: '임대차계약서(전월세), 근로능력평가용 진단서(질병가구원 시), 사업자등록증' }
+                ],
+                tip: '"기초생활보장 신청 시 임차가구는 확정일자가 찍힌 임대차계약서가 필수이며, 근로능력이 없음을 주장하는 가구원은 병원 발급 근로능력평가용 진단서 및 소견서가 함께 첨부되어야 합니다."'
+            }
+        },
+        '기초연금 지원사업': {
+            '기초연금 수급 신청': {
+                docs: [
+                    { name: '기초연금 지급 신청서', count: 1, checked: true, reason: '만 65세 이상 어르신 기초연금 수급 신청', extra: '신분증, 본인명의 통장사본' },
+                    { name: '금융정보 등 제공 동의서', count: 1, checked: true, reason: '어르신 및 배우자 소득재산 합산 조사', extra: '배우자 동의 서명 필수 (이혼/사별 제외)' },
+                    { name: '소득재산신고서', count: 1, checked: true, reason: '기타 재산 및 임대차 보증금 자필 신고', extra: '무상거주 시 사용대차확인서, 임대차계약서' }
+                ],
+                tip: '"만 65세 이상 어르신 신청 시 배우자분의 금융동의가 함께 들어가야 조사가 진행됩니다. 배우자 방문이 어려울 경우 미리 서명을 받아오시도록 안내하세요."'
+            }
+        },
+        '주거급여 및 공공임대주택': {
+            '주거급여 및 공공임대주택 입주추천': {
+                docs: [
+                    { name: '사회보장급여 신청(변경)서', count: 1, checked: true, reason: '주거급여(월세/집수리) 신청', extra: '임대차계약서 사본' },
+                    { name: '소득재산신고서', count: 1, checked: true, reason: '임대차 보증금 및 월세액 파악', extra: '최근 월세 납입 영수증(통장 입금 내역)' },
+                    { name: '주거지원(임대주택) 신청서', count: 1, checked: true, reason: 'LH/SH 공공임대주택 입주 추천 접수', extra: '무주택 확인 각서' }
+                ],
+                tip: '"월세 지원금 산정 및 임대주택 입주 추천을 위해 주거지원 신청서와 임대차 서류를 접수합니다."'
+            }
+        },
+        '장애인복지 지원사업': {
+            '장애인 등록 및 복지카드/연금': {
+                docs: [
+                    { name: '장애인 등록 신청서', count: 1, checked: true, reason: '신규 장애인 심사 및 복지카드 발급 접수', extra: '장애진단서, 검사결과지, 진료기록지(병원 발급)' },
+                    { name: '사회보장급여(장애인연금/수당) 신청서', count: 1, checked: true, reason: '장애인연금 및 수당 신청', extra: '통장사본' },
+                    { name: '금융정보 등 제공 동의서', count: 1, checked: true, reason: '연금/수당 소득재산 조사', extra: '가구원 금융동의서' }
+                ],
+                tip: '"신규 장애인 등록 시 의료기관에서 발급한 장애진단서, 진료기록지(최근 6개월~1년 이상), 검사결과지가 필수 제출서류로 첨부되어야 심사 접수가 가능합니다."'
+            },
+            '장애인 보조기기 지원': {
+                docs: [
+                    { name: '의료급여 보장구 급여 신청서', count: 1, checked: true, reason: '휠체어, 보청기 등 보조기기 구입비 지원', extra: '보장구 처방전(전문전문의 발급)' }
+                ],
+                tip: '"보장구 구입 전에 반드시 담당 의사의 보장구 처방전을 먼저 발급받아 지자체 사전 승인을 거쳐야 비용 지원이 가능합니다."'
+            }
+        },
+        '장애인활동지원 바우처': {
+            '장애인활동지원 서비스': {
+                docs: [
+                    { name: '사회보장급여(장애인서비스) 신청서', count: 1, checked: true, reason: '활동지원 도우미 바우처 신청', extra: '장애정도 확인 서류' },
+                    { name: '바우처 이용 동의서', count: 1, checked: true, reason: '서비스 이용 계약 동의', extra: '본인명의 카드(국민행복카드)' },
+                    { name: '소득재산신고서', count: 1, checked: true, reason: '본인부담금 결정용 소득 조사', extra: '건강보험료 납부확인서' }
+                ],
+                tip: '"장애인 활동지원 바우처는 수급 자격 심사 후 국민행복카드로 바우처가 지급됩니다. 본인부담금 구간 안내를 위해 건강보험료 납부 내역을 체크하세요."'
+            }
+        },
+        '청년월세 특별지원사업': {
+            '청년월세 지원': {
+                docs: [
+                    { name: '청년월세 지원 신청(변경)서', count: 1, checked: true, reason: '청년 주거비 지원 공식 신청 접수', extra: '청년 본인 통장사본' },
+                    { name: '소득재산신고서(청년월세)', count: 1, checked: true, reason: '청년 및 부모 가구 소득재산 자격 조사', extra: '임대차계약서, 월세이체증명서, 가족관계증명서' },
+                    { name: '서약서(청년월세)', count: 1, checked: true, reason: '중복 수급 금지 및 변동사항 신고 동의', extra: '주민등록등본(청년 및 부모)' }
+                ],
+                tip: '"청년 독립 가구라도 부모의 소득·재산을 함께 조사하므로, 청년 상세 가족관계증명서 및 부모 주민등록등본 제출이 필요합니다."'
+            }
+        },
+        '에너지바우처 및 공공요금감면': {
+            '에너지바우처 발급': {
+                docs: [
+                    { name: '에너지바우처 발급 신청서', count: 1, checked: true, reason: '냉·난방비 요금 차감/카드 지원', extra: '전기/가스/고지서 영수증 (고유고객번호)' }
+                ],
+                tip: '"요금 차감 신청 시 전기, 도시가스, 아파트 관리비 고지서에 적힌 고유 고객번호를 확인해야 실시간 차감 등록이 가능합니다."'
+            },
+            '공공요금 감면서비스(전기/가스/통신)': {
+                docs: [
+                    { name: '요금감면 신청서', count: 1, checked: true, reason: '전기, 도시가스, 통신비, TV수신료 일괄 감면', extra: '통신사 요금고지서, 가스 고지서' }
+                ],
+                tip: '"수급자/차상위/장애인 자격으로 전기, 도시가스, 이동통신 요금을 한 번에 묶어서 감면 신청해 드릴 수 있습니다."'
+            },
+            '수도요금 감면': {
+                docs: [
+                    { name: '운정6동 자체 양식을 사용해 주세요', count: 1, checked: true, isCustom: true, reason: '수도요금 감면은 행복이음 중앙 빈서식이 없으므로, 운정6동 행정복지센터 자체 비치 양식을 사용합니다.', extra: '수도요금 고지서(수도 고객번호)' }
+                ],
+                tip: '"수도요금 감면은 파주시 지자체 조례 사업이므로 동 행정복지센터 민원실에 비치된 운정6동 자체 수도감면 신청서를 작성받으세요."'
+            }
+        },
+        '영유아 보육료·부모급여·양육수당': {
+            '보육료 / 부모급여 / 양육수당 / 유아학비': {
+                docs: [
+                    { name: '사회보장급여(보육료 등) 신청서', count: 1, checked: true, reason: '어린이집 바우처, 유아학비 또는 부모급여 현금 계좌 등록', extra: '아동 명의/보호자 명의 통장사본' },
+                    { name: '개인정보 수집·이용 동의서', count: 1, checked: true, reason: '국민행복카드 바우처 연계 동의', extra: '국민행복카드 발급 여부 확인' }
+                ],
+                tip: '"💡 [핵심 실무 팁] 어린이집(보육료) ↔ 유치원(유아학비) ↔ 가정양육 변경 시: 매월 15일 이전 신청 시 당월 소급 적용, 16일 이후 신청 시 이듬달 1일자로 자격이 전환됩니다! 신학기(3월/9월) 전환 시 사전신청 기간을 안내하세요."'
+            }
+        },
+        '아동수당 지원사업': {
+            '아동수당 신청': {
+                docs: [
+                    { name: '아동수당 지급 신청서', count: 1, checked: true, reason: '만 8세 미만 아동 매월 10만 원 지급 신청', extra: '아동 또는 보호자 명의 통장사본' }
+                ],
+                tip: '"소득 조사 없이 만 8세 미만 아동에게 지자체에서 매월 25일 입금하므로 정확한 아동/부모 계좌번호 확인이 중요합니다."'
+            }
+        },
+        '초·중·고 학생 교육비 지원': {
+            '초·중·고 교육비 및 교육급여': {
+                docs: [
+                    { name: '초중고 학생 교육비 지원 신청서', count: 1, checked: true, reason: '급식비, 방과후수강권, PC 지원 신청', extra: '학생 및 가구원 신분증' },
+                    { name: '금융정보 등 제공 동의서', count: 1, checked: true, reason: '교육비 지원 소득재산 조사', extra: '가구원 전체 동의' },
+                    { name: '소득재산신고서', count: 1, checked: true, reason: '가구 소득 및 부채 신고', extra: '임대차계약서, 소득증빙' }
+                ],
+                tip: '"교육비 지원은 매년 3월 집중신청 기간에 접수가 많이 들어옵니다. 한부모가족이나 기초수급 가구는 별도 조사 없이 자동 지원 연계됩니다."'
+            }
+        },
+        '한부모가족 지원사업': {
+            '한부모가족 보호 및 양육비 지원': {
+                docs: [
+                    { name: '사회보장급여 신청(변경)서', count: 1, checked: true, reason: '한부모가족 보호대상자 지정 및 아동양육비 신청', extra: '한부모 본인 통장사본' },
+                    { name: '금융정보 등 제공 동의서', count: 1, checked: true, reason: '소득인정액 기준 심사', extra: '가구원 동의' },
+                    { name: '소득재산신고서', count: 1, checked: true, reason: '실제 양육 상태 및 소득 증빙', extra: '혼인관계증명서(상세), 임대차계약서' }
+                ],
+                tip: '"한부모가족 자격 확인을 위해 한부모 본인의 \'혼인관계증명서(상세)\'를 발급받아 이혼 또는 미혼 상태를 법적으로 확인해야 합니다."'
+            }
+        },
+        '기타사회복지서비스': {
+            '맞춤형급여안내(복지멤버십)': {
+                docs: [
+                    { name: '맞춤형 급여 안내(복지멤버십) 가입 신청서', count: 1, checked: true, reason: '나에게 맞는 복지급여 자동 탐색 동의', extra: '신분증' }
+                ],
+                tip: '"모든 상담 민원인 접수 시 복지멤버십 가입을 함께 안내하면, 향후 수급 가능한 복지서비스를 알림으로 자동 받아보실 수 있습니다."'
+            },
+            '복지급여계좌변경신청': {
+                docs: [
+                    { name: '복지급여 계좌 변경 신청서', count: 1, checked: true, reason: '급여 입금 통장 변경 접수 (압류방지통장 포함)', extra: '수급자 확인서(압류방지통장 신규 발급 시 필수), 통장 사본' }
+                ],
+                tip: '"💡 [압류방지통장 개설 절차] 수급자 확인서를 먼저 발급받은 후 시중 은행에 방문하여 압류방지전용통장(행복지킴이통장)을 개설합니다. 이후 행복이음 [복지급여계좌변경신청] 및 [계좌정보관리] 화면에서 압류방지 여부에 반드시 \'Yes\' 체크 후 등록하세요."'
+            },
+            '복지대상자 해산·장제급여지원신청': {
+                docs: [
+                    { name: '해산·장제급여 지원 신청서', count: 1, checked: true, reason: '수급자 출산(해산) 또는 사망(장제) 시 지원금 청구', extra: '사망진단서, 출생증명서, 실제 장제를 치른 자의 통장사본 및 영수증' }
+                ],
+                tip: '"수급자 사망 시 장제급여(80만원 상당)는 실제 장례를 치른 사람(연고자가 아니더라도 가능)에게 지급되므로 장례 영수증을 첨부받으세요."'
+            },
+            '차상위계층확인': {
+                docs: [
+                    { name: '차상위계층 확인서 발급 신청서', count: 1, checked: true, reason: '기준 중위소득 50% 이하 차상위 자격 확인', extra: '금융동의서, 소득재산신고서' },
+                    { name: '금융정보 등 제공 동의서', count: 1, checked: true, reason: '가구 소득재산 수시 조사', extra: '임대차계약서' }
+                ],
+                tip: '"차상위 계층 확인을 받으시면 병원비 감면, 차상위 자활, 희망저축계좌 등 다양한 차상위 전용 사업 신청이 가능해집니다."'
+            }
+        },
+        '긴급복지 지원사업': {
+            '긴급복지(생계/의료/주거) 지원': {
+                docs: [
+                    { name: '운정6동 자체 양식을 사용해 주세요', count: 1, checked: true, isCustom: true, reason: '긴급복지는 현장조사 및 지자체 자체 신청·보고 양식을 사용하므로 운정6동 자체 서식을 작성합니다.', extra: '주소득자 실직/사망/퇴거/입원 증빙서류, 통장 거래내역' }
+                ],
+                tip: '"긴급복지는 선지원 후조사 원칙이므로, 위기 상황(실직, 갑작스러운 질병 등)을 입증할 증빙 서류를 우선 확인하고 현장조사를 실시합니다."'
+            }
+        },
+        '통합사례관리 사업': {
+            '사례관리 의뢰 및 초기상담': {
+                docs: [
+                    { name: '초기상담지', count: 1, checked: true, reason: '가구 위기 상황, 욕구, 건강 및 경제 상황 파악', extra: '가구 방문 사진, 기초 상담 기록' },
+                    { name: '개인정보 활용 동의서', count: 1, checked: true, reason: '민간 복지관 및 외부 자원 연계 동의', extra: '개인정보 제3자 제공 동의' }
+                ],
+                tip: '"복합적인 욕구를 가진 가구는 단일 급여 지원에 그치지 않고 통합사례관리 가구로 등록하여 민간 자원 연계 및 지속 모니터링을 진행합니다."'
+            }
+        },
+        '노인맞춤돌봄 및 응급안전': {
+            '노인맞춤돌봄 서비스': {
+                docs: [
+                    { name: '노인돌봄 서비스 신청서', count: 1, checked: true, reason: '취약 어르신 안부 확인 및 가사·돌봄 연계', extra: '어르신 신분증, 연락처' }
+                ],
+                tip: '"독거 어르신이나 돌봄이 필요한 어르신 댁에 생활지원사가 직접 방문하여 안부 확인 및 건강 관리를 도와드리는 바우처 서비스입니다."'
+            },
+            '응급안전안심서비스': {
+                docs: [
+                    { name: '운정6동 자체 양식을 사용해 주세요', count: 1, checked: true, isCustom: true, reason: '댁내 응급장비 설치 신청은 운정6동 자체 응급안전안심 신청 양식을 사용합니다.', extra: '응급장비 설치 동의서' }
+                ],
+                tip: '"어르신 댁에 화재·화장실 감지기 및 응급버튼 댁내 장비를 설치해 드리는 사업입니다. 운정6동 자체 신청 양식을 활용하세요."'
+            }
+        },
+        '자산형성지원사업': {
+            '희망저축계좌 Ⅰ·Ⅱ / 청년내일저축': {
+                docs: [
+                    { name: '금융정보 등 제공 동의서', count: 1, checked: true, reason: '소득인정액 조사를 위한 금융동의', extra: '재직증명서, 근로계약서, 사업자등록증' },
+                    { name: '자산형성지원사업 참여(변경) 신청서', count: 1, checked: true, reason: '정부 매칭저축 가입 신청', extra: '소득증빙 서류 (재직/사업 소득자)' },
+                    { name: '소득재산신고서', count: 1, checked: true, reason: '근로소득 자필 증빙', extra: '자금사용계획서' }
+                ],
+                tip: '"저축 매칭 지원 사업은 신청자의 최근 3개월 이상 근로·사업 소득 발생 증빙이 필수적입니다. 자금사용계획서 작성 방법을 안내해 주세요."'
+            }
+        },
+        '사회서비스 바우처 사업': {
+            '가사간병 / 산모신생아 / 일상돌봄': {
+                docs: [
+                    { name: '사회서비스 이용권(바우처) 신청서', count: 1, checked: true, reason: '가사간병, 산모도우미, 일상돌봄 바우처 지원', extra: '의사진단서/소견서(가사간병 시), 산모수첩/임신확인서(산모신생아 시)' },
+                    { name: '소득재산신고서', count: 1, checked: true, reason: '정부지원율 결정을 위한 소득 조사', extra: '건강보험료 납입확인서' }
+                ],
+                tip: '"산모·신생아 서비스는 출산 예정일 40일 전부터 신청이 가능하며, 가사간병 서비스는 6개월 이상 가사 지원이 필요하다는 의사 소견서가 필요합니다."'
+            }
+        },
+        '첫만남이용권 및 출산지원': {
+            '첫만남이용권 바우처': {
+                docs: [
+                    { name: '첫만남이용권 바우처 신청서', count: 1, checked: true, reason: '출생 아동 200만 원 이상 바우처 지급', extra: '출생신고 확인서 또는 주민등록등본' }
+                ],
+                tip: '"출생 아동당 200만 원(둘째 이상 300만 원)이 국민행복카드 바우처 포인트로 지급되며, 사용 기간은 출생일로부터 1년 이내입니다."'
+            }
+        },
+        '복지급여 계좌 및 가구원 변동관리': {
+            '의료급여 일수연장 승인신청': {
+                docs: [
+                    { name: '운정6동 자체 양식을 사용해 주세요', count: 1, checked: true, isCustom: true, reason: '의료급여 상한일수 초과 연장승인 신청은 별도 지자체 서식(의료급여일수 연장승인 신청서)을 사용합니다.', extra: '의료급여일수 연장승인 신청서(의사확인 포함)' }
+                ],
+                tip: '"의료급여 연간 상한일수(365일)를 초과하여 진료를 받아야 하는 경우, 담당 의사의 연장 필요 소견이 적힌 전용 신청서를 작성해야 합니다."'
+            }
+        },
+        '찾아가는 보건복지 서비스': {
+            '복지사각지대 발굴 및 민간연계': {
+                docs: [
+                    { name: '운정6동 자체 양식을 사용해 주세요', count: 1, checked: true, isCustom: true, reason: '현장 방문상담 및 후원물품 연계는 운정6동 자체 상담·제공 기록지를 사용합니다.', extra: '방문상담 기록지' }
+                ],
+                tip: '"단전·단수 가구나 위기 민원 접수 시, 맞춰 찾아가는 방문 상담을 실시하고 운정6동 자체 상담기록지에 후원물품 연계 내역을 작성하세요."'
+            }
+        }
+    };
+
+    const synonymMap = {
+        '수도세': { cat: '에너지바우처 및 공공요금감면', svc: '수도요금 감면' },
+        '수도요금': { cat: '에너지바우처 및 공공요금감면', svc: '수도요금 감면' },
+        '수도': { cat: '에너지바우처 및 공공요금감면', svc: '수도요금 감면' },
+        '일수연장': { cat: '복지급여 계좌 및 가구원 변동관리', svc: '의료급여 일수연장 승인신청' },
+        '연장승인': { cat: '복지급여 계좌 및 가구원 변동관리', svc: '의료급여 일수연장 승인신청' },
+        '도시가스': { cat: '에너지바우처 및 공공요금감면', svc: '공공요금 감면서비스(전기/가스/통신)' },
+        '전기세': { cat: '에너지바우처 및 공공요금감면', svc: '공공요금 감면서비스(전기/가스/통신)' },
+        '긴급복지': { cat: '긴급복지 지원사업', svc: '긴급복지(생계/의료/주거) 지원' },
+        '응급안전': { cat: '노인맞춤돌봄 및 응급안전', svc: '응급안전안심서비스' },
+        '통장변경': { cat: '기타사회복지서비스', svc: '복지급여계좌변경신청' },
+        '계좌변경': { cat: '기타사회복지서비스', svc: '복지급여계좌변경신청' },
+        '압류방지통장': { cat: '기타사회복지서비스', svc: '복지급여계좌변경신청' },
+        '압류방지': { cat: '기타사회복지서비스', svc: '복지급여계좌변경신청' },
+        '행복지킴이통장': { cat: '기타사회복지서비스', svc: '복지급여계좌변경신청' },
+        '장애인등록': { cat: '장애인복지 지원사업', svc: '장애인 등록 및 복지카드/연금' },
+        '장애인등록신청': { cat: '장애인복지 지원사업', svc: '장애인 등록 및 복지카드/연금' },
+        '복지카드': { cat: '장애인복지 지원사업', svc: '장애인 등록 및 복지카드/연금' },
+        '장애인할인': { cat: '에너지바우처 및 공공요금감면', svc: '공공요금 감면서비스(전기/가스/통신)' },
+        '장애인요금감면': { cat: '에너지바우처 및 공공요금감면', svc: '공공요금 감면서비스(전기/가스/통신)' },
+        '장애인감면': { cat: '에너지바우처 및 공공요금감면', svc: '공공요금 감면서비스(전기/가스/통신)' },
+        '보육료': { cat: '영유아 보육료·부모급여·양육수당', svc: '보육료 / 부모급여 / 양육수당 / 유아학비' },
+        '부모급여': { cat: '영유아 보육료·부모급여·양육수당', svc: '보육료 / 부모급여 / 양육수당 / 유아학비' },
+        '유아학비': { cat: '영유아 보육료·부모급여·양육수당', svc: '보육료 / 부모급여 / 양육수당 / 유아학비' },
+        '주거급여': { cat: '주거급여 및 공공임대주택', svc: '주거급여 및 공공임대주택 입주추천' },
+        '생계급여': { cat: '기초생활보장 사업', svc: '생계·의료·주거·교육급여 통합신청' },
+        '해산급여': { cat: '기타사회복지서비스', svc: '복지대상자 해산·장제급여지원신청' },
+        '장제급여': { cat: '기타사회복지서비스', svc: '복지대상자 해산·장제급여지원신청' },
+        '복지멤버십': { cat: '기타사회복지서비스', svc: '맞춤형급여안내(복지멤버십)' }
+    };
+
+    let wizardState = { need: '', cond: '', hous: '' };
+    let selectedCat = null;
+    let selectedSvcKey = null;
+    let targetMatch = { cat: '', svc: '' };
+
+    function updateBokjiroTarget(query) {
+        const bokjiroGoogleBtn = document.getElementById('bokjiroGoogleBtn');
+        const keywordTextEl = document.getElementById('bokjiroKeywordText');
+        const btnKeywordTextEl = document.getElementById('bokjiroBtnKeywordText');
+
+        if (query) {
+            const encoded = encodeURIComponent(query);
+            const googleSearchUrl = 'https://www.google.com/search?q=site:bokjiro.go.kr+' + encoded;
+
+            if (bokjiroGoogleBtn) bokjiroGoogleBtn.href = googleSearchUrl;
+            if (keywordTextEl) keywordTextEl.innerText = `'${query}'`;
+            if (btnKeywordTextEl) btnKeywordTextEl.innerText = `'${query}'`;
+        } else {
+            if (bokjiroGoogleBtn) bokjiroGoogleBtn.href = 'https://www.google.com/search?q=site:bokjiro.go.kr';
+            if (keywordTextEl) keywordTextEl.innerText = `'전체 복지서비스'`;
+            if (btnKeywordTextEl) btnKeywordTextEl.innerText = `'복지서비스'`;
+        }
+    }
+
+    function searchSynonymIntent() {
+        const rawQuery = document.getElementById('wizSearchInput').value.trim().toLowerCase();
+        if (!rawQuery) {
+            document.getElementById('targetServiceText').innerText = '상단 키워드 검색 또는 위저드 버튼을 선택하세요.';
+            updateBokjiroTarget('');
+            return;
+        }
+
+        const queryNoSpace = rawQuery.replace(/\s+/g, '');
+        targetMatch = { cat: '', svc: '' };
+
+        for (let key in synonymMap) {
+            const keyNoSpace = key.replace(/\s+/g, '');
+            if (queryNoSpace.includes(keyNoSpace)) {
+                targetMatch = synonymMap[key];
+                break;
+            }
+        }
+
+        if (!targetMatch.cat) {
+            for (let cat in welfareDB) {
+                for (let svc in welfareDB[cat]) {
+                    const catNoSpace = cat.toLowerCase().replace(/\s+/g, '');
+                    const svcNoSpace = svc.toLowerCase().replace(/\s+/g, '');
+                    if (catNoSpace.includes(queryNoSpace) || svcNoSpace.includes(queryNoSpace)) {
+                        targetMatch = { cat, svc };
+                        break;
+                    }
+                }
+                if (targetMatch.cat) break;
+            }
+        }
+
+        const aiSearchBtn = document.getElementById('aiSearchBtn');
+        if (aiSearchBtn) {
+            const searchKeyword = encodeURIComponent(rawQuery + " 복지 절차 신청방법");
+            aiSearchBtn.href = `https://www.google.com/search?q=${searchKeyword}`;
+        }
+
+        if (targetMatch.cat && targetMatch.svc) {
+            document.getElementById('targetServiceText').innerText = `${targetMatch.cat} ➔ ${targetMatch.svc}`;
+            updateBokjiroTarget(targetMatch.svc);
+        } else {
+            document.getElementById('targetServiceText').innerText = `'${rawQuery}' 관련 직접 매칭 서식이 없어 AI/포털 검색 링크를 준비했습니다.`;
+            updateBokjiroTarget(rawQuery);
+        }
+        
+        document.getElementById('diagResult').style.display = 'flex';
+    }
+
+    function quickTagSearch(keyword) {
+        document.getElementById('wizSearchInput').value = keyword;
+        searchSynonymIntent();
+    }
+
+    function setNeed(code, btn) {
+        if (wizardState.need === code) {
+            wizardState.need = '';
+            wizardState.cond = '';
+            wizardState.hous = '';
+
+            const wizardBoxes = document.querySelectorAll('.wizard-box');
+            wizardBoxes.forEach(box => {
+                box.querySelectorAll('.btn-wiz').forEach(b => b.classList.remove('active'));
+            });
+        } else {
+            wizardState.need = code;
+            highlightWizBtn(btn);
+        }
+        evaluateWizard();
+    }
+
+    function setCond(code, btn) {
+        if (wizardState.cond === code) {
+            wizardState.cond = '';
+            btn.classList.remove('active');
+        } else {
+            wizardState.cond = code;
+            highlightWizBtn(btn);
+        }
+        evaluateWizard();
+    }
+
+    function setHous(code, btn) {
+        if (wizardState.hous === code) {
+            wizardState.hous = '';
+            btn.classList.remove('active');
+        } else {
+            wizardState.hous = code;
+            highlightWizBtn(btn);
+        }
+        evaluateWizard();
+    }
+
+    function highlightWizBtn(btn) {
+        const siblings = btn.parentElement.querySelectorAll('.btn-wiz');
+        siblings.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function evaluateWizard() {
+        const { need, cond, hous } = wizardState;
+        if (!need) {
+            document.getElementById('targetServiceText').innerText = '상단 키워드 검색 또는 위저드 버튼을 선택하세요.';
+            updateBokjiroTarget('');
+            return;
+        }
+
+        let cat = '기초생활보장 사업';
+        let svc = '생계·의료·주거·교육급여 통합신청';
+
+        if (need === 'A') {
+            if (cond === 'senior') { cat = '기초연금 지원사업'; svc = '기초연금 수급 신청'; }
+            else if (cond === 'youth' && hous === 'rent') { cat = '청년월세 특별지원사업'; svc = '청년월세 지원'; }
+            else if (hous === 'rent') { cat = '주거급여 및 공공임대주택'; svc = '주거급여 및 공공임대주택 입주추천'; }
+            else { cat = '기초생활보장 사업'; svc = '생계·의료·주거·교육급여 통합신청'; }
+        } else if (need === 'B') {
+            if (cond === 'senior') { cat = '노인맞춤돌봄 및 응급안전'; svc = '노인맞춤돌봄 서비스'; }
+            else { cat = '사회서비스 바우처 사업'; svc = '가사간병 / 산모신생아 / 일상돌봄'; }
+        } else if (need === 'C') {
+            if (cond === 'disability') { cat = '장애인복지 지원사업'; svc = '장애인 등록 및 복지카드/연금'; }
+            else { cat = '기초생활보장 사업'; svc = '생계·의료·주거·교육급여 통합신청'; }
+        } else if (need === 'D') {
+            cat = '통합사례관리 사업'; svc = '사례관리 의뢰 및 초기상담';
+        }
+
+        targetMatch = { cat, svc };
+        document.getElementById('targetServiceText').innerText = `${cat} ➔ ${svc}`;
+        updateBokjiroTarget(svc);
+
+        const aiSearchBtn = document.getElementById('aiSearchBtn');
+        if (aiSearchBtn) {
+            const searchKeyword = encodeURIComponent(`${cat} ${svc} 신청 절차 서류`);
+            aiSearchBtn.href = `https://www.google.com/search?q=${searchKeyword}`;
+        }
+
+        document.getElementById('diagResult').style.display = 'flex';
+    }
+
+    function connectToAppC() {
+        if (!targetMatch.cat) return;
+
+        const catItems = document.querySelectorAll('#categoryPanel .item');
+        for (const item of catItems) {
+            const itemText = item.innerText.replace(/\s+/g, '');
+            const targetCatText = targetMatch.cat.replace(/\s+/g, '');
+            if (itemText === targetCatText) {
+                item.click();
+                const svcItems = document.querySelectorAll('#servicePanel .item');
+                for (const sItem of svcItems) {
+                    const sText = sItem.innerText.replace(/\s+/g, '');
+                    const targetSvcText = targetMatch.svc.replace(/\s+/g, '');
+                    if (sText === targetSvcText) {
+                        sItem.click();
+                        break;
+                    }
+                }
+                break;
+            }
+        }
+
+        document.getElementById('appCSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAll() {
+        wizardState = { need: '', cond: '', hous: '' };
+        selectedCat = null;
+        selectedSvcKey = null;
+        targetMatch = { cat: '', svc: '' };
+
+        document.getElementById('wizSearchInput').value = '';
+        document.querySelectorAll('.btn-wiz').forEach(b => b.classList.remove('active'));
+        document.getElementById('targetServiceText').innerText = '상단 키워드 검색 또는 위저드 버튼을 선택하세요.';
+
+        document.querySelectorAll('#categoryPanel .item').forEach(e => e.classList.remove('active'));
+        document.getElementById('servicePanel').innerHTML = '';
+        document.getElementById('docTableBody').innerHTML = '<tr><td colspan="3" style="text-align:center; padding:40px; color:#94a3b8;">상단 키워드 검색을 이용하거나 보장구분을 선택하세요.</td></tr>';
+        document.getElementById('guideArea').style.display = 'none';
+        document.getElementById('docCount').innerText = '(0건)';
+        updateBokjiroTarget('');
+    }
+
+    function renderCategories() {
+        const catPanel = document.getElementById('categoryPanel');
+        catPanel.innerHTML = '';
+        Object.keys(welfareDB).forEach(cat => {
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.innerHTML = `<input type="checkbox" disabled> ${cat}`;
+            div.onclick = () => selectCategory(cat, div);
+            catPanel.appendChild(div);
+        });
+    }
+
+    function selectCategory(cat, element) {
+        document.querySelectorAll('#categoryPanel .item').forEach(e => e.classList.remove('active'));
+        element.classList.add('active');
+        selectedCat = cat;
+
+        const svcPanel = document.getElementById('servicePanel');
+        svcPanel.innerHTML = '';
+        const services = welfareDB[cat];
+
+        Object.keys(services).forEach(svc => {
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.innerHTML = `<input type="checkbox" disabled> ${svc}`;
+            div.onclick = () => selectService(svc, div);
+            svcPanel.appendChild(div);
+        });
+
+        document.getElementById('docTableBody').innerHTML = '<tr><td colspan="3" style="text-align:center; padding:40px; color:#94a3b8;">서비스를 선택하세요.</td></tr>';
+        document.getElementById('guideArea').style.display = 'none';
+        document.getElementById('docCount').innerText = '(0건)';
+    }
+
+    function selectService(svc, element) {
+        document.querySelectorAll('#servicePanel .item').forEach(e => e.classList.remove('active'));
+        element.classList.add('active');
+
+        selectedSvcKey = `${selectedCat}_${svc}`;
+        const data = welfareDB[selectedCat][svc];
+
+        const docRows = [];
+        const reasonRows = [];
+
+        data.docs.forEach(d => {
+            const formDisplay = d.isCustom
+                ? `<span class="custom-form-notice">${d.name}</span>`
+                : d.name;
+
+            docRows.push(`<tr>
+                <td style="text-align:center;"><input type="checkbox" ${d.checked ? 'checked' : ''}></td>
+                <td>${formDisplay}</td>
+                <td style="text-align:center;">${d.count}</td>
+            </tr>`);
+
+            const reasonFormDisplay = d.isCustom
+                ? `<span class="custom-form-notice">${d.name}</span>`
+                : `<strong>${d.name}</strong>`;
+            const extraDisplay = d.extra ? d.extra : '-';
+
+            reasonRows.push(`<tr>
+                <td>${reasonFormDisplay}</td>
+                <td>${d.reason}</td>
+                <td style="color:#b45309; font-weight:500;">${extraDisplay}</td>
+            </tr>`);
+        });
+
+        document.getElementById('docCount').innerText = `(${data.docs.length}건)`;
+        document.getElementById('docTableBody').innerHTML = docRows.join('');
+        document.getElementById('reasonTableBody').innerHTML = reasonRows.join('');
+        document.getElementById('speechScript').innerText = data.tip;
+
+        renderOfficerNotes();
+        updateBokjiroTarget(svc);
+
+        document.getElementById('guideArea').style.display = 'block';
+    }
+
+    function renderOfficerNotes() {
+        if (!selectedSvcKey) return;
+        const noteListEl = document.getElementById('officerNoteList');
+        noteListEl.innerHTML = '';
+
+        const savedNotes = JSON.parse(localStorage.getItem('officer_notes_' + selectedSvcKey) || '[]');
+        if (savedNotes.length === 0) {
+            noteListEl.innerHTML = '<li style="color:#a16207; font-size:11px;">등록된 추가 메모나 서류가 없습니다. 위 입력란에 추가해 보세요.</li>';
+            return;
+        }
+
+        savedNotes.forEach((noteText, idx) => {
+            const li = document.createElement('li');
+            li.className = 'note-item';
+            li.innerHTML = `<span>📌 ${noteText}</span> <button class="btn-del-note" onclick="deleteOfficerNote(${idx})">삭제</button>`;
+            noteListEl.appendChild(li);
+        });
+    }
+
+    function addOfficerNote() {
+        if (!selectedSvcKey) return;
+        const inputEl = document.getElementById('officerNoteInput');
+        const text = inputEl.value.trim();
+        if (!text) {
+            alert('추가할 메모나 서류명을 입력해 주세요.');
+            return;
+        }
+
+        const savedNotes = JSON.parse(localStorage.getItem('officer_notes_' + selectedSvcKey) || '[]');
+        savedNotes.push(text);
+        localStorage.setItem('officer_notes_' + selectedSvcKey, JSON.stringify(savedNotes));
+
+        inputEl.value = '';
+        renderOfficerNotes();
+    }
+
+    function deleteOfficerNote(idx) {
+        if (!selectedSvcKey) return;
+        let savedNotes = JSON.parse(localStorage.getItem('officer_notes_' + selectedSvcKey) || '[]');
+        savedNotes.splice(idx, 1);
+        localStorage.setItem('officer_notes_' + selectedSvcKey, JSON.stringify(savedNotes));
+        renderOfficerNotes();
+    }
+
+    function exportOfficerNotes() {
+        const exportData = {};
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (key.startsWith('officer_notes_')) {
+                exportData[key] = JSON.parse(localStorage.getItem(key));
+            }
+        }
+
+        if (Object.keys(exportData).length === 0) {
+            alert('저장된 담당자 메모가 없습니다. 먼저 메모를 등록해 주세요.');
+            return;
+        }
+
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", "운정6동_복지노하우_메모.json");
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+
+    function importOfficerNotes(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const importedData = JSON.parse(e.target.result);
+                let count = 0;
+
+                for (let key in importedData) {
+                    if (key.startsWith('officer_notes_')) {
+                        const existing = JSON.parse(localStorage.getItem(key) || '[]');
+                        const merged = Array.from(new Set([...existing, ...importedData[key]]));
+                        localStorage.setItem(key, JSON.stringify(merged));
+                        count += importedData[key].length;
+                    }
+                }
+
+                alert(`성공적으로 ${count}개의 동료 노하우 메모를 불러와 합쳤습니다!`);
+                renderOfficerNotes();
+            } catch (err) {
+                alert('유효하지 않은 메모 파일 형식입니다.');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // [4단계] 비법정 서식 & 업무양식 관리 및 원클릭 즉시 출력 로직
+    // =========================================================================
+    const DEFAULT_CUSTOM_FORMS = [
+        {
+            id: 'cf_sample_1',
+            title: '금융정보 제공 불가 사유서 및 확인서',
+            category: '긴급복지 / 기초생활보장',
+            usage: '가구원 중 연락두절, 행방불명, 수감, 서명 거부 등으로 금융동의서 징구가 불가할 때 소명용',
+            required_docs: '가족관계증명서, 거주불명등록 사실조회 또는 통화/방문 상담기록',
+            content: `■ 대상자 인적사항
+- 성 명: 
+- 생년월일: 
+- 주 소: 
+- 연 락 처: 
+
+■ 사유 내역
+위 대상자는 (                ) 사업 신청에 따른 금융정보 제공동의가 필요하나, 아래와 같은 사유로 동의서 징구가 불가함을 확인합니다.
+
+- 사유 구분: [ ] 연락두절/행방불명   [ ] 군복무/교도소 수감   [ ] 부양기피/거부   [ ] 기타(          )
+
+- 상세 사유:
+
+
+
+위의 사실이 틀림없음을 확인하며, 추후 허위사실이 밝혀질 경우 관련 법령에 따른 조치에 이의를 제기하지 않겠습니다.
+
+202  년     월     일
+
+신청인(대리인):                      (서명 또는 인)
+확인자(담당자): 직급:           성명:           (인)`
+        },
+        {
+            id: 'cf_sample_2',
+            title: '통장 거래내역 및 현금수입 소명서',
+            category: '통합조사 / 소득재산확인',
+            usage: '최근 3~6개월 통장 거래내역 중 고액 입출금 또는 비정기적 현금 입금에 대한 용도 소명 필요 시',
+            required_docs: '통장 거래내역서 사본, 차용증/영수증 등 입증자료',
+            content: `■ 신청인 인적사항
+- 성 명: 
+- 생년월일: 
+- 주 소: 
+- 연 락 처: 
+
+■ 입출금 거래내역 소명
+1. 거래일자: 202  .    .    .
+2. 금    액: 금                     원 (₩                  )
+3. 거래상대: 
+4. 소명내용(자금 출처 및 사용 용도):
+
+
+
+본인은 상기 거래내역에 대해 거짓 없이 사실대로 소명하였으며, 허위사실이 확인될 경우 보장 결정 취소 및 환수 조치에 동의합니다.
+
+202  년     월     일
+
+신청인:                      (서명 또는 인)`
+        },
+        {
+            id: 'cf_sample_3',
+            title: '무상거주 사실확인서 (사용대차 확인서)',
+            category: '주거급여 / 기초생활보장',
+            usage: '친인척, 지인 등의 주택에 임대료 없이 무상으로 거주하고 있어 주거실태를 증명해야 할 때',
+            required_docs: '주택 소유자 신분증 사본, 건축물대장 또는 등기부등본',
+            content: `■ 거주자(신청인) 인적사항
+- 성 명: 
+- 생년월일: 
+- 거주지 주소: 
+
+■ 주택 소유자(제공자) 인적사항
+- 성 명: 
+- 생년월일: 
+- 연 락 처: 
+- 거주자와의 관계: 
+
+■ 무상제공 사실 확인
+상기 주택 소유자는 상기 거주자에게 본인 소유의 주택(방 1칸/전체)을 보증금 및 월 임대료 없이 무상으로 거주하도록 제공하고 있음을 확인합니다.
+
+- 무상 거주 기간: 202  년   월   일 ~ 현재
+- 무상 제공 사유: 
+
+위 확인 내용은 사실과 다름없으며, 허위임이 판명될 경우 민·형사상 모든 책임을 질 것을 서약합니다.
+
+202  년     월     일
+
+주택 소유자:                      (서명 또는 인)
+거주 신청인:                      (서명 또는 인)`
+        }
+    ];
+
+    let customForms = [];
+    let cfCategoryFilter = 'ALL';
+    let currentViewingCf = null;
+
+    function initCustomForms() {
+        const saved = localStorage.getItem('welfare_custom_forms');
+        if (saved) {
+            try {
+                customForms = JSON.parse(saved);
+            } catch (e) {
+                customForms = DEFAULT_CUSTOM_FORMS;
+            }
+        } else {
+            customForms = DEFAULT_CUSTOM_FORMS;
+            localStorage.setItem('welfare_custom_forms', JSON.stringify(customForms));
+        }
+        renderCfCategoryChips();
+        filterAndRenderCfGrid();
+    }
+
+    function saveCustomFormsToStorage() {
+        localStorage.setItem('welfare_custom_forms', JSON.stringify(customForms));
+    }
+
+    function renderCfCategoryChips() {
+        const container = document.getElementById('cfChipsContainer');
+        if (!container) return;
+
+        const categories = new Set();
+        customForms.forEach(f => {
+            if (f.category) {
+                f.category.split('/').forEach(c => categories.add(c.trim()));
+            }
+        });
+
+        let html = `<button class="cf-chip ${cfCategoryFilter === 'ALL' ? 'active' : ''}" onclick="setCfCategory('ALL')">전체 보기 (${customForms.length})</button>`;
+        categories.forEach(cat => {
+            const count = customForms.filter(f => f.category && f.category.includes(cat)).length;
+            html += `<button class="cf-chip ${cfCategoryFilter === cat ? 'active' : ''}" onclick="setCfCategory('${cat}')">${cat} (${count})</button>`;
+        });
+
+        container.innerHTML = html;
+    }
+
+    function setCfCategory(cat) {
+        cfCategoryFilter = cat;
+        renderCfCategoryChips();
+        filterAndRenderCfGrid();
+    }
+
+    function filterAndRenderCfGrid() {
+        const container = document.getElementById('cfGridContainer');
+        if (!container) return;
+
+        const q = (document.getElementById('cfSearchInput').value || '').trim().toLowerCase();
+
+        const filtered = customForms.filter(f => {
+            const matchCat = (cfCategoryFilter === 'ALL') || (f.category && f.category.toLowerCase().includes(cfCategoryFilter.toLowerCase()));
+            const matchQuery = !q ||
+                (f.title && f.title.toLowerCase().includes(q)) ||
+                (f.category && f.category.toLowerCase().includes(q)) ||
+                (f.usage && f.usage.toLowerCase().includes(q)) ||
+                (f.content && f.content.toLowerCase().includes(q));
+            return matchCat && matchQuery;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #64748b; background:#fff; border-radius:8px; border:1px dashed #cbd5e1;">
+                    <div style="font-size:24px; margin-bottom:8px;">📂</div>
+                    <p style="font-size:12.5px; font-weight:600;">일치하는 비법정 양식이 없습니다.</p>
+                    <p style="font-size:11px; margin-top:4px;">상단의 <strong>[➕ 새 비법정 서식 등록]</strong> 버튼을 눌러 새로운 양식을 언제든 등록해 두세요!</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = filtered.map(f => `
+            <div class="cf-card" data-id="${f.id}">
+                <div class="cf-card-top">
+                    <span class="cf-badge">${escapeCfHtml(f.category || '일반')}</span>
+                    <div class="cf-card-btns">
+                        <button class="cf-btn-icon" title="수정" onclick="editCustomForm('${f.id}')">✏️</button>
+                        <button class="cf-btn-icon del" title="삭제" onclick="deleteCustomForm('${f.id}')">🗑️</button>
+                    </div>
+                </div>
+                <div class="cf-card-title">${escapeCfHtml(f.title)}</div>
+                <div class="cf-card-usage">
+                    <strong>💡 언제 사용하나요?</strong>
+                    ${escapeCfHtml(f.usage || '용도 설명 없음')}
+                </div>
+                ${f.required_docs ? `<div class="cf-card-docs">📎 구비서류: ${escapeCfHtml(f.required_docs)}</div>` : ''}
+                <div class="cf-card-footer">
+                    <button class="btn-cf-print" onclick="printCustomFormById('${f.id}')">🖨️ 바로 출력 (A4)</button>
+                    <button class="btn-cf-view" onclick="previewCustomFormById('${f.id}')">👁️ 미리보기</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function openCfModal(formObj) {
+        const modal = document.getElementById('cfEditModal');
+        const titleEl = document.getElementById('cfModalTitle');
+        const idIn = document.getElementById('cfIdInput');
+        const catIn = document.getElementById('cfCategoryInput');
+        const titIn = document.getElementById('cfTitleInput');
+        const usaIn = document.getElementById('cfUsageInput');
+        const docIn = document.getElementById('cfDocsInput');
+        const conIn = document.getElementById('cfContentInput');
+
+        if (formObj) {
+            titleEl.innerText = '비법정 서식 수정';
+            idIn.value = formObj.id;
+            catIn.value = formObj.category || '';
+            titIn.value = formObj.title || '';
+            usaIn.value = formObj.usage || '';
+            docIn.value = formObj.required_docs || '';
+            conIn.value = formObj.content || '';
+        } else {
+            titleEl.innerText = '새 비법정 서식 등록';
+            idIn.value = '';
+            catIn.value = '';
+            titIn.value = '';
+            usaIn.value = '';
+            docIn.value = '';
+            conIn.value = '';
+        }
+        modal.style.display = 'flex';
+    }
+
+    function closeCfModal() {
+        document.getElementById('cfEditModal').style.display = 'none';
+    }
+
+    function loadCfTemplate(type) {
+        const conIn = document.getElementById('cfContentInput');
+        if (type === 'reason') {
+            conIn.value = `■ 대상자 인적사항\n- 성 명: \n- 생년월일: \n- 주 소: \n- 연 락 처: \n\n■ 사유 내역\n위 대상자는 (                ) 신청과 관련하여 아래와 같은 사유로 소명/제출합니다.\n\n- 사유 구분: \n- 상세 사유:\n\n\n\n위의 사실이 틀림없음을 확인하며, 추후 허위사실이 확인될 경우 관련 법령에 따른 조치에 동의합니다.\n\n202  년     월     일\n\n신청인:                      (서명 또는 인)`;
+        } else if (type === 'confirm') {
+            conIn.value = `■ 확인 대상자\n- 성 명: \n- 생년월일: \n- 주 소: \n\n■ 사실 확인 내용\n위 대상자에 대하여 아래의 사실 관계를 확인합니다.\n\n1. 확인 사항: \n2. 확인 내용: \n\n\n\n상기 내용은 담당자(또는 관계인)의 현장 조사 및 면담을 통해 확인된 사실임을 증명합니다.\n\n202  년     월     일\n\n확인자:  소속(직급):          성명:          (서명 또는 인)`;
+        }
+    }
+
+    function saveCustomForm() {
+        const id = document.getElementById('cfIdInput').value;
+        const category = document.getElementById('cfCategoryInput').value.trim();
+        const title = document.getElementById('cfTitleInput').value.trim();
+        const usage = document.getElementById('cfUsageInput').value.trim();
+        const docs = document.getElementById('cfDocsInput').value.trim();
+        const content = document.getElementById('cfContentInput').value.trim();
+
+        if (!title || !category || !usage || !content) {
+            alert('필수 항목(사업명, 서식명, 언제 사용하는지, 서식 본문)을 모두 입력해 주세요.');
+            return;
+        }
+
+        if (id) {
+            const idx = customForms.findIndex(f => f.id === id);
+            if (idx !== -1) {
+                customForms[idx] = { id, category, title, usage, required_docs: docs, content };
+            }
+        } else {
+            const newId = 'cf_' + Date.now();
+            customForms.unshift({ id: newId, category, title, usage, required_docs: docs, content });
+        }
+
+        saveCustomFormsToStorage();
+        closeCfModal();
+        renderCfCategoryChips();
+        filterAndRenderCfGrid();
+    }
+
+    function editCustomForm(id) {
+        const f = customForms.find(item => item.id === id);
+        if (f) openCfModal(f);
+    }
+
+    function deleteCustomForm(id) {
+        const f = customForms.find(item => item.id === id);
+        if (!f) return;
+        if (confirm(`'${f.title}' 서식을 정말 삭제하시겠습니까?`)) {
+            customForms = customForms.filter(item => item.id !== id);
+            saveCustomFormsToStorage();
+            renderCfCategoryChips();
+            filterAndRenderCfGrid();
+        }
+    }
+
+    function previewCustomFormById(id) {
+        const f = customForms.find(item => item.id === id);
+        if (!f) return;
+        currentViewingCf = f;
+
+        document.getElementById('cfPreviewTitle').innerText = f.title;
+        document.getElementById('cfPrevCategory').innerText = f.category || '일반';
+        document.getElementById('cfPrevUsage').innerText = f.usage || '';
+
+        const docsRow = document.getElementById('cfPrevDocsRow');
+        if (f.required_docs) {
+            docsRow.style.display = 'block';
+            document.getElementById('cfPrevDocs').innerText = f.required_docs;
+        } else {
+            docsRow.style.display = 'none';
+        }
+
+        document.getElementById('cfPrevContent').innerText = f.content;
+        document.getElementById('cfPreviewModal').style.display = 'flex';
+    }
+
+    function closeCfPreviewModal() {
+        document.getElementById('cfPreviewModal').style.display = 'none';
+    }
+
+    function copyCfText() {
+        if (currentViewingCf) {
+            navigator.clipboard.writeText(currentViewingCf.content).then(() => {
+                alert('서식 본문이 클립보드에 복사되었습니다.');
+            });
+        }
+    }
+
+    function printCustomFormById(id) {
+        const f = customForms.find(item => item.id === id);
+        if (!f) return;
+        doPrintCf(f);
+    }
+
+    function printViewingCf() {
+        if (currentViewingCf) {
+            doPrintCf(currentViewingCf);
+        }
+    }
+
+    function doPrintCf(f) {
+        const target = document.getElementById('cfPrintTarget');
+        target.innerHTML = `
+            <div class="pt-title">${escapeCfHtml(f.title)}</div>
+            <div class="pt-body">${escapeCfHtml(f.content)}</div>
+        `;
+        window.print();
+    }
+
+    function exportCustomForms() {
+        if (customForms.length === 0) {
+            alert('저장할 비법정 서식이 없습니다.');
+            return;
+        }
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(customForms, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", "운정6동_비법정_업무서식_모음.json");
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+
+    function importCustomForms(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if (Array.isArray(imported)) {
+                    let count = 0;
+                    imported.forEach(item => {
+                        if (!customForms.some(existing => existing.id === item.id || existing.title === item.title)) {
+                            customForms.unshift(item);
+                            count++;
+                        }
+                    });
+                    saveCustomFormsToStorage();
+                    renderCfCategoryChips();
+                    filterAndRenderCfGrid();
+                    alert(`성공적으로 ${count}개의 새 서식을 추가하였습니다!`);
+                } else {
+                    alert('올바른 서식 JSON 파일 형식이 아닙니다.');
+                }
+            } catch (err) {
+                alert('파일 읽기 오류가 발생했습니다.');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function escapeCfHtml(str) {
+        if (!str) return '';
+        return str
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    window.onload = function() {
+        renderCategories();
+        initCustomForms();
+    };
+</script>
+
+</body>
+</html>
